@@ -1,0 +1,848 @@
+{
+  "schemaVersion": 1,
+  "endpoints": [
+    {
+      "id": "core",
+      "label": "Core",
+      "hint": "main server",
+      "url": "https://core.hirad.app"
+    },
+    {
+      "id": "relay",
+      "label": "Relay",
+      "hint": "reachable from Iran",
+      "url": "https://relay.hirad.app"
+    },
+    {
+      "id": "tunnel",
+      "label": "Tunnel",
+      "hint": "Cloudflare tunnel",
+      "url": "https://r5l36u7.abc-tunnel.us"
+    }
+  ],
+  "defaultEndpoint": "core",
+  "consoleUrl": "https://hirad.app",
+  "uptime": {
+    "base": "https://uptime.hirad.app",
+    "statusPage": "services",
+    "monitor": "5"
+  },
+  "registryUrl": "https://raw.githubusercontent.com/hirad-studio/cli-releases/main/harnesses.json",
+  "release": {
+    "latestApi": "https://api.github.com/repos/hirad-studio/cli-releases/releases/latest",
+    "downloadBase": "https://github.com/hirad-studio/cli-releases/releases/latest/download"
+  },
+  "npmMirrors": [
+    {
+      "label": "Liara",
+      "url": "https://package-mirror.liara.ir/repository/npm/"
+    },
+    {
+      "label": "ArvanCloud",
+      "url": "https://registry.npm.arvancloud.ir/"
+    }
+  ],
+  "harnesses": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "driver": "file",
+      "modelRoles": [
+        {
+          "id": "main",
+          "label": "Main model"
+        },
+        {
+          "id": "opus",
+          "label": "Opus slot"
+        },
+        {
+          "id": "sonnet",
+          "label": "Sonnet slot"
+        },
+        {
+          "id": "haiku",
+          "label": "Haiku slot"
+        }
+      ],
+      "detect": {
+        "bin": [
+          "claude"
+        ],
+        "paths": {
+          "linux": "~/.claude",
+          "darwin": "~/.claude",
+          "windows": "~/.claude"
+        }
+      },
+      "install": {
+        "npm": "@anthropic-ai/claude-code"
+      },
+      "docs": "https://docs.claude.com/en/docs/claude-code",
+      "files": [
+        {
+          "path": {
+            "linux": "~/.claude/settings.json",
+            "darwin": "~/.claude/settings.json",
+            "windows": "~/.claude/settings.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "env",
+                "ANTHROPIC_BASE_URL"
+              ],
+              "value": "${baseUrl}"
+            },
+            {
+              "path": [
+                "env",
+                "ANTHROPIC_AUTH_TOKEN"
+              ],
+              "value": "${apiKey}"
+            },
+            {
+              "path": [
+                "env",
+                "ANTHROPIC_MODEL"
+              ],
+              "value": "${model.main}"
+            },
+            {
+              "path": [
+                "env",
+                "ANTHROPIC_DEFAULT_OPUS_MODEL"
+              ],
+              "value": "${model.opus}"
+            },
+            {
+              "path": [
+                "env",
+                "ANTHROPIC_DEFAULT_SONNET_MODEL"
+              ],
+              "value": "${model.sonnet}"
+            },
+            {
+              "path": [
+                "env",
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL"
+              ],
+              "value": "${model.haiku}"
+            },
+            {
+              "path": [
+                "env",
+                "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+              ],
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "path": {
+            "linux": "~/.claude.json",
+            "darwin": "~/.claude.json",
+            "windows": "~/.claude.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "hasCompletedOnboarding"
+              ],
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "driver": "file",
+      "modelRoles": [
+        {
+          "id": "main",
+          "label": "Main model"
+        },
+        {
+          "id": "subagent",
+          "label": "Subagent model"
+        }
+      ],
+      "detect": {
+        "bin": [
+          "codex"
+        ],
+        "paths": {
+          "linux": "~/.codex",
+          "darwin": "~/.codex",
+          "windows": "~/.codex"
+        }
+      },
+      "install": {
+        "npm": "@openai/codex"
+      },
+      "docs": "https://developers.openai.com/codex",
+      "files": [
+        {
+          "path": {
+            "linux": "~/.codex/config.toml",
+            "darwin": "~/.codex/config.toml",
+            "windows": "~/.codex/config.toml"
+          },
+          "format": "toml",
+          "ops": [
+            {
+              "path": [
+                "model"
+              ],
+              "value": "${model.main}"
+            },
+            {
+              "path": [
+                "model_provider"
+              ],
+              "value": "hirad"
+            },
+            {
+              "path": [
+                "model_providers.hirad",
+                "name"
+              ],
+              "value": "Hirad"
+            },
+            {
+              "path": [
+                "model_providers.hirad",
+                "base_url"
+              ],
+              "value": "${baseUrlV1}"
+            },
+            {
+              "path": [
+                "model_providers.hirad",
+                "wire_api"
+              ],
+              "value": "responses"
+            },
+            {
+              "path": [
+                "model_providers.hirad",
+                "http_headers"
+              ],
+              "value": {
+                "Authorization": "Bearer ${apiKey}"
+              }
+            },
+            {
+              "path": [
+                "agents",
+                "default_subagent_model"
+              ],
+              "value": "${model.subagent}"
+            }
+          ]
+        },
+        {
+          "path": {
+            "linux": "~/.codex/hirad.config.toml",
+            "darwin": "~/.codex/hirad.config.toml",
+            "windows": "~/.codex/hirad.config.toml"
+          },
+          "format": "toml",
+          "ops": [
+            {
+              "path": [
+                "model"
+              ],
+              "value": "${model.main}"
+            },
+            {
+              "path": [
+                "model_provider"
+              ],
+              "value": "hirad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude Desktop",
+      "driver": "claude-desktop",
+      "modelRoles": [],
+      "allModels": true,
+      "detect": {
+        "paths": {
+          "linux": "~/.config/Claude",
+          "darwin": "/Applications/Claude.app",
+          "windows": "${LOCALAPPDATA}/AnthropicClaude"
+        }
+      },
+      "docs": "https://claude.com/download",
+      "process": {
+        "linux": "claude-desktop",
+        "darwin": "Claude",
+        "windows": "Claude.exe"
+      },
+      "files": [
+        {
+          "path": {
+            "linux": "~/.config/Claude/claude_desktop_config.json",
+            "darwin": "~/Library/Application Support/Claude/claude_desktop_config.json",
+            "windows": "${APPDATA}/Claude/claude_desktop_config.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "deploymentMode"
+              ],
+              "value": "3p"
+            }
+          ]
+        },
+        {
+          "path": {
+            "linux": "~/.config/Claude-3p/configLibrary/_meta.json",
+            "darwin": "~/Library/Application Support/Claude-3p/configLibrary/_meta.json",
+            "windows": "${LOCALAPPDATA}/Claude-3p/configLibrary/_meta.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "appliedId"
+              ],
+              "value": "${configId}"
+            },
+            {
+              "path": [
+                "entries",
+                "@id=${configId}"
+              ],
+              "value": {
+                "id": "${configId}",
+                "name": "Hirad"
+              }
+            }
+          ]
+        },
+        {
+          "path": {
+            "linux": "~/.config/Claude-3p/configLibrary/${configId}.json",
+            "darwin": "~/Library/Application Support/Claude-3p/configLibrary/${configId}.json",
+            "windows": "${LOCALAPPDATA}/Claude-3p/configLibrary/${configId}.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "inferenceProvider"
+              ],
+              "value": "gateway"
+            },
+            {
+              "path": [
+                "inferenceGatewayBaseUrl"
+              ],
+              "value": "${baseUrl}"
+            },
+            {
+              "path": [
+                "inferenceGatewayApiKey"
+              ],
+              "value": "${apiKey}"
+            },
+            {
+              "path": [
+                "inferenceModels"
+              ],
+              "value": {
+                "$each": {
+                  "name": "${id}"
+                }
+              }
+            },
+            {
+              "path": [
+                "disableNonessentialTelemetry"
+              ],
+              "value": true
+            }
+          ]
+        }
+      ],
+      "vars": {
+        "configId": "6b1f6f0e-4d0a-4c6e-9a53-68697261642e"
+      }
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "driver": "file",
+      "modelRoles": [
+        {
+          "id": "main",
+          "label": "Main model"
+        }
+      ],
+      "allModels": true,
+      "detect": {
+        "bin": [
+          "opencode"
+        ],
+        "paths": {
+          "linux": "~/.config/opencode",
+          "darwin": "~/.config/opencode",
+          "windows": "~/.config/opencode"
+        }
+      },
+      "install": {
+        "npm": "opencode-ai"
+      },
+      "docs": "https://opencode.ai/docs",
+      "files": [
+        {
+          "path": {
+            "linux": "~/.config/opencode/opencode.json",
+            "darwin": "~/.config/opencode/opencode.json",
+            "windows": "~/.config/opencode/opencode.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "provider",
+                "hirad"
+              ],
+              "value": {
+                "npm": "@ai-sdk/openai-compatible",
+                "name": "Hirad",
+                "options": {
+                  "baseURL": "${baseUrlV1}",
+                  "apiKey": "${apiKey}"
+                },
+                "models": {
+                  "$eachKey": {
+                    "name": "${id}"
+                  }
+                }
+              }
+            },
+            {
+              "path": [
+                "model"
+              ],
+              "value": "hirad/${model.main}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "driver": "file",
+      "modelRoles": [],
+      "allModels": true,
+      "detect": {
+        "bin": [
+          "code"
+        ],
+        "paths": {
+          "linux": "~/.config/Code/User/",
+          "darwin": "~/Library/Application Support/Code/User/",
+          "windows": "${APPDATA}/Code/User/"
+        }
+      },
+      "install": {
+        "vscode": "GitHub.copilot-chat"
+      },
+      "docs": "https://code.visualstudio.com/docs/copilot/customization/language-models",
+      "note": "Reload the VS Code window to apply.",
+      "files": [
+        {
+          "path": {
+            "linux": "~/.config/Code/User/chatLanguageModels.json",
+            "darwin": "~/Library/Application Support/Code/User/chatLanguageModels.json",
+            "windows": "${APPDATA}/Code/User/chatLanguageModels.json"
+          },
+          "format": "json",
+          "root": "array",
+          "ops": [
+            {
+              "path": [
+                "@name=Hirad"
+              ],
+              "value": {
+                "name": "Hirad",
+                "vendor": "azure",
+                "apiKey": "${apiKey}",
+                "models": {
+                  "$each": {
+                    "id": "${id}",
+                    "name": "${id}",
+                    "url": "${baseUrlV1}/chat/completions#models.ai.azure.com",
+                    "toolCalling": true,
+                    "vision": false,
+                    "maxInputTokens": 128000,
+                    "maxOutputTokens": 16000
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deepseek-tui",
+      "name": "DeepSeek TUI",
+      "driver": "file",
+      "modelRoles": [
+        {
+          "id": "main",
+          "label": "Main model"
+        }
+      ],
+      "detect": {
+        "bin": [
+          "deepseek"
+        ],
+        "paths": {
+          "linux": "~/.deepseek",
+          "darwin": "~/.deepseek",
+          "windows": "~/.deepseek"
+        }
+      },
+      "install": {
+        "npm": "deepseek-tui"
+      },
+      "docs": "https://github.com/Hmbown/DeepSeek-TUI",
+      "files": [
+        {
+          "path": {
+            "linux": "~/.deepseek/config.toml",
+            "darwin": "~/.deepseek/config.toml",
+            "windows": "~/.deepseek/config.toml"
+          },
+          "format": "toml",
+          "ops": [
+            {
+              "path": [
+                "provider"
+              ],
+              "value": "openai"
+            },
+            {
+              "path": [
+                "providers.openai",
+                "base_url"
+              ],
+              "value": "${baseUrlV1}"
+            },
+            {
+              "path": [
+                "providers.openai",
+                "api_key"
+              ],
+              "value": "${apiKey}"
+            },
+            {
+              "path": [
+                "providers.openai",
+                "model"
+              ],
+              "value": "${model.main}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "driver": "file",
+      "modelRoles": [
+        {
+          "id": "main",
+          "label": "Main model"
+        }
+      ],
+      "detect": {
+        "bin": [
+          "openclaw"
+        ],
+        "paths": {
+          "linux": "~/.openclaw",
+          "darwin": "~/.openclaw",
+          "windows": "~/.openclaw"
+        }
+      },
+      "install": {
+        "npm": "openclaw"
+      },
+      "docs": "https://docs.openclaw.ai",
+      "files": [
+        {
+          "path": {
+            "linux": "~/.openclaw/openclaw.json",
+            "darwin": "~/.openclaw/openclaw.json",
+            "windows": "~/.openclaw/openclaw.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "models",
+                "providers",
+                "hirad"
+              ],
+              "value": {
+                "baseUrl": "${baseUrlV1}",
+                "apiKey": "${apiKey}",
+                "api": "openai-completions",
+                "models": [
+                  {
+                    "id": "${model.main}",
+                    "name": "${model.main}"
+                  }
+                ]
+              }
+            },
+            {
+              "path": [
+                "agents",
+                "defaults",
+                "model",
+                "primary"
+              ],
+              "value": "hirad/${model.main}"
+            },
+            {
+              "path": [
+                "agents",
+                "defaults",
+                "models",
+                "hirad/${model.main}"
+              ],
+              "value": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "driver": "file",
+      "modelRoles": [
+        {
+          "id": "main",
+          "label": "Main model"
+        }
+      ],
+      "detect": {
+        "bin": [
+          "hermes"
+        ],
+        "paths": {
+          "linux": "~/.hermes",
+          "darwin": "~/.hermes",
+          "windows": "~/.hermes"
+        }
+      },
+      "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/configuration",
+      "files": [
+        {
+          "path": {
+            "linux": "~/.hermes/config.yaml",
+            "darwin": "~/.hermes/config.yaml",
+            "windows": "~/.hermes/config.yaml"
+          },
+          "format": "yaml",
+          "ops": [
+            {
+              "path": [
+                "model",
+                "default"
+              ],
+              "value": "${model.main}"
+            },
+            {
+              "path": [
+                "model",
+                "provider"
+              ],
+              "value": "custom"
+            },
+            {
+              "path": [
+                "model",
+                "base_url"
+              ],
+              "value": "${baseUrlV1}"
+            },
+            {
+              "path": [
+                "model",
+                "api_key"
+              ],
+              "value": "${OPENAI_API_KEY}"
+            }
+          ]
+        },
+        {
+          "path": {
+            "linux": "~/.hermes/.env",
+            "darwin": "~/.hermes/.env",
+            "windows": "~/.hermes/.env"
+          },
+          "format": "env",
+          "ops": [
+            {
+              "path": [
+                "OPENAI_API_KEY"
+              ],
+              "value": "${apiKey}"
+            }
+          ]
+        },
+        {
+          "path": {
+            "linux": "~/.hermes/profiles/*/config.yaml",
+            "darwin": "~/.hermes/profiles/*/config.yaml",
+            "windows": "~/.hermes/profiles/*/config.yaml"
+          },
+          "format": "yaml",
+          "ops": [
+            {
+              "path": [
+                "model",
+                "default"
+              ],
+              "value": "${model.main}"
+            },
+            {
+              "path": [
+                "model",
+                "provider"
+              ],
+              "value": "custom"
+            },
+            {
+              "path": [
+                "model",
+                "base_url"
+              ],
+              "value": "${baseUrlV1}"
+            },
+            {
+              "path": [
+                "model",
+                "api_key"
+              ],
+              "value": "${OPENAI_API_KEY}"
+            }
+          ]
+        },
+        {
+          "path": {
+            "linux": "~/.hermes/profiles/*/.env",
+            "darwin": "~/.hermes/profiles/*/.env",
+            "windows": "~/.hermes/profiles/*/.env"
+          },
+          "format": "env",
+          "ops": [
+            {
+              "path": [
+                "OPENAI_API_KEY"
+              ],
+              "value": "${apiKey}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kilo-code",
+      "name": "Kilo Code",
+      "driver": "file",
+      "modelRoles": [
+        {
+          "id": "main",
+          "label": "Main model"
+        }
+      ],
+      "detect": {
+        "bin": [
+          "kilo"
+        ],
+        "paths": {
+          "linux": "~/.local/share/kilo",
+          "darwin": "~/.local/share/kilo",
+          "windows": "~/.local/share/kilo"
+        }
+      },
+      "install": {
+        "vscode": "kilocode.kilo-code"
+      },
+      "docs": "https://kilo.ai/docs",
+      "note": "Reload the VS Code window to apply.",
+      "files": [
+        {
+          "path": {
+            "linux": "~/.local/share/kilo/auth.json",
+            "darwin": "~/.local/share/kilo/auth.json",
+            "windows": "~/.local/share/kilo/auth.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "openai-compatible"
+              ],
+              "value": {
+                "type": "api-key",
+                "apiKey": "${apiKey}",
+                "baseUrl": "${baseUrlV1}",
+                "model": "${model.main}"
+              }
+            }
+          ]
+        },
+        {
+          "path": {
+            "linux": "~/.config/Code/User/settings.json",
+            "darwin": "~/Library/Application Support/Code/User/settings.json",
+            "windows": "${APPDATA}/Code/User/settings.json"
+          },
+          "format": "json",
+          "onlyIfExists": true,
+          "ops": [
+            {
+              "path": [
+                "kilocode.customProvider"
+              ],
+              "value": {
+                "name": "Hirad",
+                "baseURL": "${baseUrlV1}",
+                "apiKey": "${apiKey}"
+              }
+            },
+            {
+              "path": [
+                "kilocode.defaultModel"
+              ],
+              "value": "${model.main}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
