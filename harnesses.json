@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "endpoints": [
     {
       "id": "core",
@@ -499,6 +499,9 @@
       "docs": "https://code.visualstudio.com/docs/copilot/customization/language-models",
       "installUrl": "https://code.visualstudio.com/docs/setup/copilot",
       "note": "Reload the VS Code window to apply.",
+      "vars": {
+        "contextDefault": "128000"
+      },
       "files": [
         {
           "path": {
@@ -524,7 +527,7 @@
                     "url": "${baseUrlV1}/chat/completions#models.ai.azure.com",
                     "toolCalling": true,
                     "vision": false,
-                    "maxInputTokens": 128000,
+                    "maxInputTokens": "${context}",
                     "maxOutputTokens": 16000
                   }
                 }

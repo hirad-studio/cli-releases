@@ -21,11 +21,13 @@ irm https://github.com/hirad-studio/cli-releases/releases/latest/download/instal
 1. Create an API key in the Hirad console.
 2. Run `hirad`, or use the commands below.
 
+When a model supports reasoning effort, setup offers only that model's levels. `default` leaves the choice to the tool; any other level overrides the tool's own effort setting.
+
 | Command | What it does |
 | --- | --- |
 | `hirad key set` | Save and check your API key |
 | `hirad models` | List the models your key allows |
-| `hirad setup <tool>` | Configure one tool |
+| `hirad setup <tool>` | Configure one tool; `--effort [role=]level` sets how hard a model thinks |
 | `hirad install <tool>` | Install a tool, optionally through a temporary npm mirror |
 | `hirad revert <tool>` | Remove Hirad settings from a tool |
 | `hirad endpoint probe` | Find the fastest endpoint |
