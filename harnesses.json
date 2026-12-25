@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "endpoints": [
     {
       "id": "core",
@@ -166,7 +166,7 @@
     {
       "id": "codex",
       "name": "Codex",
-      "driver": "file",
+      "driver": "codex",
       "modelRoles": [
         {
           "id": "main",
@@ -249,6 +249,12 @@
                 "default_subagent_model"
               ],
               "value": "${model.subagent}"
+            },
+            {
+              "path": [
+                "model_catalog_json"
+              ],
+              "value": "hirad.models.json"
             }
           ]
         },
@@ -273,8 +279,27 @@
               "value": "hirad"
             }
           ]
+        },
+        {
+          "path": {
+            "linux": "~/.codex/hirad.models.json",
+            "darwin": "~/.codex/hirad.models.json",
+            "windows": "~/.codex/hirad.models.json"
+          },
+          "format": "json",
+          "ops": [
+            {
+              "path": [
+                "models"
+              ],
+              "value": {
+                "$catalog": true
+              }
+            }
+          ]
         }
-      ]
+      ],
+      "allModels": true
     },
     {
       "id": "claude-desktop",
