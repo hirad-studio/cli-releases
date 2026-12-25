@@ -26,7 +26,7 @@ When a model supports reasoning effort, setup offers only that model's levels. `
 | Command | What it does |
 | --- | --- |
 | `hirad key set` | Save and check your API key |
-| `hirad models` | List the models your key allows |
+| `hirad models [--long\|--json]` | List the models your key allows, with what each one can do |
 | `hirad setup <tool>` | Configure one tool; `--effort [role=]level` sets how hard a model thinks |
 | `hirad install <tool>` | Install a tool, optionally through a temporary npm mirror |
 | `hirad revert <tool>` | Remove Hirad settings from a tool |
@@ -35,6 +35,7 @@ When a model supports reasoning effort, setup offers only that model's levels. `
 | `hirad status [--json]` | Every service, endpoints and configured tools |
 | `hirad usage [--json]` | How much of your quota is used and when it resets |
 | `hirad guide <tool>` | Open the official install guide of a tool |
+| `hirad doctor [tool] [--fix]` | Check configured tools and fix problems; sends one tiny request per model in use |
 | `hirad backups`, `hirad restore` | List and restore config backups |
 | `hirad update`, `hirad uninstall` | Update or remove Hirad CLI |
 
