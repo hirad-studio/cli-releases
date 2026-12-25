@@ -57,6 +57,10 @@
         {
           "id": "haiku",
           "label": "Haiku slot"
+        },
+        {
+          "id": "fable",
+          "label": "Fable slot"
         }
       ],
       "detect": {
@@ -124,6 +128,13 @@
                 "ANTHROPIC_DEFAULT_HAIKU_MODEL"
               ],
               "value": "${model.haiku}"
+            },
+            {
+              "path": [
+                "env",
+                "ANTHROPIC_DEFAULT_FABLE_MODEL"
+              ],
+              "value": "${model.fable}"
             },
             {
               "path": [
