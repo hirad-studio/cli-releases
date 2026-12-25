@@ -12,12 +12,6 @@
       "label": "Relay",
       "hint": "reachable from Iran",
       "url": "https://relay.hirad.app"
-    },
-    {
-      "id": "tunnel",
-      "label": "Tunnel",
-      "hint": "Cloudflare tunnel",
-      "url": "https://r5l36u7.abc-tunnel.us"
     }
   ],
   "defaultEndpoint": "core",
@@ -79,6 +73,7 @@
         "npm": "@anthropic-ai/claude-code"
       },
       "docs": "https://docs.claude.com/en/docs/claude-code",
+      "installUrl": "https://code.claude.com/docs/en/setup",
       "files": [
         {
           "path": {
@@ -185,6 +180,7 @@
         "npm": "@openai/codex"
       },
       "docs": "https://developers.openai.com/codex",
+      "installUrl": "https://developers.openai.com/codex/cli",
       "files": [
         {
           "path": {
@@ -283,6 +279,7 @@
         }
       },
       "docs": "https://claude.com/download",
+      "installUrl": "https://claude.com/download",
       "process": {
         "linux": "claude-desktop",
         "darwin": "Claude",
@@ -405,6 +402,7 @@
         "npm": "opencode-ai"
       },
       "docs": "https://opencode.ai/docs",
+      "installUrl": "https://opencode.ai/docs",
       "files": [
         {
           "path": {
@@ -463,6 +461,7 @@
         "vscode": "GitHub.copilot-chat"
       },
       "docs": "https://code.visualstudio.com/docs/copilot/customization/language-models",
+      "installUrl": "https://code.visualstudio.com/docs/setup/copilot",
       "note": "Reload the VS Code window to apply.",
       "files": [
         {
@@ -523,6 +522,7 @@
         "npm": "deepseek-tui"
       },
       "docs": "https://github.com/Hmbown/DeepSeek-TUI",
+      "installUrl": "https://github.com/codewhale-hq/Codewhale",
       "files": [
         {
           "path": {
@@ -587,6 +587,7 @@
         "npm": "openclaw"
       },
       "docs": "https://docs.openclaw.ai",
+      "installUrl": "https://docs.openclaw.ai/install",
       "files": [
         {
           "path": {
@@ -657,6 +658,7 @@
         }
       },
       "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/configuration",
+      "installUrl": "https://github.com/NousResearch/hermes-agent",
       "files": [
         {
           "path": {
@@ -792,6 +794,7 @@
         "vscode": "kilocode.kilo-code"
       },
       "docs": "https://kilo.ai/docs",
+      "installUrl": "https://kilo.ai/docs/getting-started/installing",
       "note": "Reload the VS Code window to apply.",
       "files": [
         {

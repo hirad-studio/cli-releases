@@ -29,10 +29,14 @@ irm https://github.com/hirad-studio/cli-releases/releases/latest/download/instal
 | `hirad install <tool>` | Install a tool, optionally through a temporary npm mirror |
 | `hirad revert <tool>` | Remove Hirad settings from a tool |
 | `hirad endpoint probe` | Find the fastest endpoint |
-| `hirad endpoint default <id>` | Choose `core`, `relay` (reachable from Iran) or `tunnel` |
-| `hirad status [--json]` | Uptime, endpoints and configured tools |
+| `hirad endpoint default <id>` | Choose `core` or `relay` (reachable from Iran) |
+| `hirad status [--json]` | Every service, endpoints and configured tools |
+| `hirad usage [--json]` | How much of your quota is used and when it resets |
+| `hirad guide <tool>` | Open the official install guide of a tool |
 | `hirad backups`, `hirad restore` | List and restore config backups |
 | `hirad update`, `hirad uninstall` | Update or remove Hirad CLI |
+
+In the menu, ↑/↓ move, → or Enter opens, and ← goes back. Actions that change files need Enter. The first screen shows service status and your usage limits; press `r` to refresh them (the server is asked at most once every 30 seconds).
 
 Each tool is configured on its own; nothing is synced between them.
 
